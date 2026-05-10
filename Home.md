@@ -1,6 +1,9 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Project Sentinel Wiki</h1>
+<blockquote>
+<p><strong>Repository:</strong> <a href="https://github.com/DaniSam-STU/project-sentinel">DaniSam-STU/project-sentinel</a></p>
+</blockquote>
 <h2>Table of Contents</h2>
 <ol>
 <li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#1-project-overview">Project Overview</a></li>
@@ -72,59 +75,23 @@
 </code></pre>
 <hr>
 <h2>3. Repository Structure</h2>
-<pre><code>project-sentinel/
-├── core-api/                    # Go REST API — event ingestion &amp; notifications
-│   ├── main.go                  # Entry point, routes, handlers, email/Telegram
-│   ├── database/
-│   │   └── db.go                # DB connection + migration (sqlx / pgx)
-│   ├── handlers/
-│   │   └── handlers.go          # IngestLog, HealthCheck, GetLogs handlers
-│   ├── go.mod
-│   ├── go.sum
-│   └── .env                     # Secrets (email, Telegram, DB URL)
-│
-├── sensors/
-│   ├── ssh/
-│   │   └── main.py              # Paramiko-based SSH honeypot
-│   └── http/
-│       ├── main.py              # Flask-based HTTP login honeypot
-│       └── requirements.txt
-│
-├── database-schema/
-│   └── schema.sql               # Canonical PostgreSQL schema
-│
-├── grafana/
-│   └── provisioning/
-│       ├── alerting/
-│       │   ├── ssh.yaml             # SSH brute-force alert rule
-│       │   ├── traffic-spike.yaml   # Unusual traffic spike alert
-│       │   └── multiservice-attack.yaml  # Cross-service attack detection
-│       └── datasources/
-│           └── postgres.yaml        # Grafana → PostgreSQL datasource
-│
-├── infrastructure/
-│   └── init-db.sql              # TimescaleDB initialisation script
-│
-└── sentinel_dump.sql            # Full DB dump (for restore / seeding)
-</code></pre>
-<hr>
-<h2>4. Database Schema</h2>
-<h3><code>security_events</code> table (primary ingestion table — <code>main.go</code>)</h3>
 
-Column | Type | Notes
--- | -- | --
-event_id | UUID | Primary key; deduplication via ON CONFLICT DO NOTHING
-timestamp | TIMESTAMPTZ | When the attack occurred
-sensor_id | TEXT | e.g. ssh-eu-1, http-eu-1
-sensor_location | TEXT | e.g. london
-source_ip | TEXT | Attacker IP
-attacker_country | TEXT | Resolved via ip-api.com
-vector | TEXT | ssh or http
-interaction_level | TEXT | low or high (high = IP just got blocked)
-username_attempted | TEXT | Credential harvested
-password_attempted | TEXT | Credential harvested
-commands_executed | JSONB | Array of shell commands (future use)
-files_dropped | JSONB | Array of dropped file paths (future use)
+Path | Description
+-- | --
+core-api/ | Go REST API — event ingestion & notifications
+core-api/main.go | Entry point, routes, handlers, email/Telegram
+core-api/database/db.go | DB connection + migration (sqlx / pgx)
+core-api/handlers/handlers.go | IngestLog, HealthCheck, GetLogs handlers
+database-schema/ | Canonical PostgreSQL schema
+database-schema/schema.sql | Table definitions and indexes
+sensors/ | Honeypot sensor implementations
+sensors/ssh/main.py | Paramiko-based SSH honeypot
+sensors/http/main.py | Flask-based HTTP login honeypot
+grafana/provisioning/ | Grafana datasource + alerting YAML
+infrastructure/ | TimescaleDB init script
+sentinel_dump.sql | Full DB dump (for restore / seeding)
+LICENSE | MIT License
+README.md | Project README
 
 
 <p><strong>How it works:</strong></p>
@@ -182,6 +149,8 @@ python main.py
 </body>
 </html># Project Sentinel Wiki
 
+> **Repository:** [[DaniSam-STU/project-sentinel](https://github.com/DaniSam-STU/project-sentinel)](https://github.com/DaniSam-STU/project-sentinel)
+
 ## Table of Contents
 
 1. [[Project Overview](https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#1-project-overview)](#1-project-overview)
@@ -236,7 +205,7 @@ python main.py
                           │
                ┌──────────▼──────────┐
                │   Core API          │
-               │   core-api/         │
+               │   [core-api/](https://github.com/DaniSam-STU/project-sentinel/tree/main/core-api)         │
                │   (Go / Gin)        │
                │   :8000             │
                └──────────┬──────────┘
@@ -259,46 +228,53 @@ python main.py
 
 ## 3. Repository Structure
 
+| Path | Description |
+|---|---|
+| [`core-api/`](https://github.com/DaniSam-STU/project-sentinel/tree/main/core-api) | Go REST API — event ingestion & notifications |
+| [`[core-api/main.go](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/main.go)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/main.go) | Entry point, routes, handlers, email/Telegram |
+| [`[core-api/database/db.go](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/database/db.go)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/database/db.go) | DB connection + migration (sqlx / pgx) |
+| [`[core-api/handlers/handlers.go](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/handlers/handlers.go)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/handlers/handlers.go) | IngestLog, HealthCheck, GetLogs handlers |
+| [`[database-schema/](https://github.com/DaniSam-STU/project-sentinel/tree/main/database-schema)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/database-schema) | Canonical PostgreSQL schema |
+| [`[database-schema/schema.sql](https://github.com/DaniSam-STU/project-sentinel/blob/main/database-schema/schema.sql)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/database-schema/schema.sql) | Table definitions and indexes |
+| [`[sensors/](https://github.com/DaniSam-STU/project-sentinel/tree/main/sensors)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/sensors) | Honeypot sensor implementations |
+| [`[sensors/ssh/main.py](https://github.com/DaniSam-STU/project-sentinel/blob/main/sensors/ssh/main.py)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/sensors/ssh/main.py) | Paramiko-based SSH honeypot |
+| [`[sensors/http/main.py](https://github.com/DaniSam-STU/project-sentinel/blob/main/sensors/http/main.py)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/sensors/http/main.py) | Flask-based HTTP login honeypot |
+| [`[grafana/provisioning/](https://github.com/DaniSam-STU/project-sentinel/tree/main/grafana/provisioning)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/grafana/provisioning) | Grafana datasource + alerting YAML |
+| [`[infrastructure/](https://github.com/DaniSam-STU/project-sentinel/tree/main/infrastructure)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/infrastructure) | TimescaleDB init script |
+| [`[sentinel_dump.sql](https://github.com/DaniSam-STU/project-sentinel/blob/main/sentinel_dump.sql)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/sentinel_dump.sql) | Full DB dump (for restore / seeding) |
+| [`[LICENSE](https://github.com/DaniSam-STU/project-sentinel/blob/main/LICENSE)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/LICENSE) | MIT License |
+| [`[README.md](https://github.com/DaniSam-STU/project-sentinel/blob/main/README.md)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/README.md) | Project README |
+
+**Visual tree:**
+
 ```
 project-sentinel/
-├── core-api/                    # Go REST API — event ingestion & notifications
-│   ├── main.go                  # Entry point, routes, handlers, email/Telegram
-│   ├── database/
-│   │   └── db.go                # DB connection + migration (sqlx / pgx)
-│   ├── handlers/
-│   │   └── handlers.go          # IngestLog, HealthCheck, GetLogs handlers
-│   ├── go.mod
-│   ├── go.sum
-│   └── .env                     # Secrets (email, Telegram, DB URL)
-│
+├── core-api/
+│   ├── main.go
+│   ├── database/db.go
+│   ├── handlers/handlers.go
+│   ├── go.mod / go.sum
+│   └── .env
 ├── sensors/
-│   ├── ssh/
-│   │   └── main.py              # Paramiko-based SSH honeypot
-│   └── http/
-│       ├── main.py              # Flask-based HTTP login honeypot
-│       └── requirements.txt
-│
-├── database-schema/
-│   └── schema.sql               # Canonical PostgreSQL schema
-│
-├── grafana/
-│   └── provisioning/
-│       ├── alerting/
-│       │   ├── ssh.yaml             # SSH brute-force alert rule
-│       │   ├── traffic-spike.yaml   # Unusual traffic spike alert
-│       │   └── multiservice-attack.yaml  # Cross-service attack detection
-│       └── datasources/
-│           └── postgres.yaml        # Grafana → PostgreSQL datasource
-│
-├── infrastructure/
-│   └── init-db.sql              # TimescaleDB initialisation script
-│
-└── sentinel_dump.sql            # Full DB dump (for restore / seeding)
+│   ├── ssh/main.py
+│   └── http/main.py + requirements.txt
+├── database-schema/schema.sql
+├── grafana/provisioning/
+│   ├── alerting/ssh.yaml
+│   ├── alerting/traffic-spike.yaml
+│   ├── alerting/multiservice-attack.yaml
+│   └── datasources/postgres.yaml
+├── infrastructure/init-db.sql
+├── sentinel_dump.sql
+├── LICENSE
+└── README.md
 ```
 
 ---
 
 ## 4. Database Schema
+
+> Source: [`[database-schema/schema.sql](https://github.com/DaniSam-STU/project-sentinel/blob/main/database-schema/schema.sql)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/database-schema/schema.sql) · [`[infrastructure/init-db.sql](https://github.com/DaniSam-STU/project-sentinel/blob/main/infrastructure/init-db.sql)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/infrastructure/init-db.sql)
 
 ### `security_events` table (primary ingestion table — `main.go`)
 
@@ -373,6 +349,8 @@ Used by Grafana alerting queries.
 
 ## 5. Core API
 
+> Source: [`[core-api/](https://github.com/DaniSam-STU/project-sentinel/tree/main/core-api)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/core-api) — [`[main.go](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/main.go)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/main.go) · [`[handlers/handlers.go](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/handlers/handlers.go)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/handlers/handlers.go) · [`[database/db.go](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/database/db.go)`](https://github.com/DaniSam-STU/project-sentinel/blob/main/core-api/database/db.go)
+
 Written in **Go** using the **Gin** framework. Deployed to Render at `https://sentinel-api-6ojq.onrender.com`.
 
 ### Routes
@@ -429,7 +407,7 @@ Written in **Go** using the **Gin** framework. Deployed to Render at `https://se
 
 ## 6. Sensors
 
-### SSH Honeypot (`sensors/ssh/`)
+### SSH Honeypot ([`[sensors/ssh/](https://github.com/DaniSam-STU/project-sentinel/tree/main/sensors/ssh)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/sensors/ssh))
 
 **Language:** Python 3  
 **Library:** Paramiko  
@@ -470,7 +448,7 @@ python main.py
 
 ---
 
-### HTTP Honeypot (`sensors/http/`)
+### HTTP Honeypot ([`[sensors/http/](https://github.com/DaniSam-STU/project-sentinel/tree/main/sensors/http)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/sensors/http))
 
 **Language:** Python 3  
 **Library:** Flask  
@@ -510,6 +488,8 @@ python main.py
 ---
 
 ## 7. Alerting & Monitoring (Grafana)
+
+> Source: [`[grafana/provisioning/](https://github.com/DaniSam-STU/project-sentinel/tree/main/grafana/provisioning)`](https://github.com/DaniSam-STU/project-sentinel/tree/main/grafana/provisioning)
 
 Grafana is provisioned via YAML files in `grafana/provisioning/`.
 
@@ -774,4 +754,4 @@ The datasource expects the database to be reachable at `sentinel-db:5432` (Docke
 
 ---
 
-*Project Sentinel — built to watch the watchers.*
+****"Project Sentinel — built to watch the watchers."****
