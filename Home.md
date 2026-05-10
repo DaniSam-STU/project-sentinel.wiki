@@ -6,23 +6,23 @@
 </blockquote>
 <h2>Table of Contents</h2>
 <ol>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#1-project-overview">Project Overview</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#2-architecture">Architecture</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#3-repository-structure">Repository Structure</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#4-database-schema">Database Schema</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#5-core-api">Core API</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#6-sensors">Sensors</a>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Project Overview</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Architecture</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Repository Structure</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Database Schema</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Core API</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Sensors</a>
 <ul>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#ssh-honeypot-sensorsssh">SSH Honeypot</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#http-honeypot-sensorshttp">HTTP Honeypot</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">SSH Honeypot</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">HTTP Honeypot</a></li>
 </ul>
 </li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#7-alerting--monitoring-grafana">Alerting &amp; Monitoring (Grafana)</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#8-configuration--environment-variables">Configuration &amp; Environment Variables</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#9-api-reference">API Reference</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#10-notification-system">Notification System</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#11-ip-blocking-logic">IP Blocking Logic</a></li>
-<li><a href="https://claude.ai/chat/a862f359-8d4d-4dae-94d2-a917b3ff8ffa#12-setup--deployment">Setup &amp; Deployment</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Alerting &amp; Monitoring (Grafana)</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Configuration &amp; Environment Variables</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">API Reference</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Notification System</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">IP Blocking Logic</a></li>
+<li><a href="https://github.com/DaniSam-STU/project-sentinel/wiki">Setup &amp; Deployment</a></li>
 </ol>
 <hr>
 <h2>1. Project Overview</h2>
